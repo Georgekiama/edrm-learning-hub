@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDRM to Litigation Workflow - Interactive Demonstrative</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .case-story {
+            background: #f8f9fa;
+            padding: 25px 40px;
+            border-bottom: 3px solid #e9ecef;
+        }
+
+        .case-story h2 {
+            color: #2a5298;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .case-story p {
+            color: #495057;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .workflow-container {
+            padding: 40px;
+        }
+
+        .phase-card {
+            background: white;
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .phase-card.active {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .phase-number {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .phase-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .phase-title-section h3 {
+            color: #2a5298;
+            font-size: 1.4em;
+            margin-bottom: 5px;
+        }
+
+        .edrm-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .edrm-tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .expand-icon {
+            font-size: 1.5em;
+            color: #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .phase-card.active .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .phase-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .phase-card.active .phase-content {
+            max-height: 1200px;
+        }
+
+        .phase-details {
+            padding: 30px;
+            background: white;
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .detail-section h4 {
+            color: #2a5298;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .detail-section h4::before {
+            content: "▶";
+            color: #667eea;
+            font-size: 0.8em;
+        }
+
+        .detail-section p {
+            color: #495057;
+            line-height: 1.8;
+            font-size: 1.05em;
+            margin-left: 25px;
+        }
+
+        .detail-section ul {
+            margin-left: 45px;
+            margin-top: 10px;
+        }
+
+        .detail-section li {
+            color: #495057;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box strong {
+            color: #856404;
+        }
+
+        .key-takeaway {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .key-takeaway h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .key-takeaway p {
+            color: #155724;
+            margin-left: 0;
+        }
+
+        .summary-section {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            padding: 40px;
+            margin-top: 30px;
+        }
+
+        .summary-section h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .summary-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .summary-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .summary-card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .workflow-container {
+                padding: 20px;
+            }
+            
+            .phase-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .arrow-connector {
+            text-align: center;
+            color: #667eea;
+            font-size: 2em;
+            margin: -10px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>The EDRM-to-Litigation Workflow</h1>
+            <p>How Electronic Discovery Maps to Your Case's Lifecycle</p>
+            <div style="margin-top: 20px;">
+                <a href="edrm_exercise.html" style="display: inline-block; background: white; color: #2a5298; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255,255,255,0.3);">📝 Go to Interactive Exercise →</a>
+            </div>
+        </div>
+
+        <div class="case-story">
+            <h2>📋 Case Example: ABC Corp vs. Former Partner</h2>
+            <p>Follow this hypothetical breach of contract case through each phase of litigation to see how the Electronic Discovery Reference Model (EDRM) isn't just a tech diagram—it's the digital embodiment of your case's information lifecycle.</p>
+        </div>
+
+        <div class="workflow-container">
+            <!-- Phase 1 -->
+            <div class="phase-card" data-phase="1">
+                <div class="phase-header">
+                    <div class="phase-number">
+                        <div class="phase-badge">1</div>
+                        <div class="phase-title-section">
+                            <h3>Case Initiation & Strategy</h3>
+                            <div class="edrm-tags">
+                                <span class="edrm-tag">Information Governance</span>
+                                <span class="edrm-tag">Identification</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="phase-content">
+                    <div class="phase-details">
+                        <div class="detail-section">
+                            <h4>Normal Case Flow</h4>
+                            <p>ABC Corp's legal counsel learns a key partner violated their agreement. The case team is formed. They conduct initial client interviews, identify key players (the Partner, the sales team, executives), and discuss the "story" of the case. They ask: "What do we need to prove?"</p>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>EDRM Correlation</h4>
+                            <p><strong>Information Governance:</strong> This is the foundation. How ABC Corp manages its data <em>before</em> the case (email systems, shared drives, retention policies) drastically impacts everything that follows. Good governance makes this phase easier; poor governance makes it a nightmare.</p>
+                            <p style="margin-top: 15px;"><strong>Identification:</strong> The team identifies the "key players" and the "data sources" (custodians). They determine that relevant data likely lives in email accounts, a specific SharePoint site, and Slack channels. This defines the scope of the legal hold.</p>
+                        </div>
+
+                        <div class="key-takeaway">
+                            <h4>🎯 Key Takeaway</h4>
+                            <p>Laying the foundation. Who and what do we need to look at? The quality of your information governance determines how smoothly everything else will go.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow-connector">↓</div>
+
+            <!-- Phase 2 -->
+            <div class="phase-card" data-phase="2">
+                <div class="phase-header">
+                    <div class="phase-number">
+                        <div class="phase-badge">2</div>
+                        <div class="phase-title-section">
+                            <h3>Fact Investigation & Discovery Planning</h3>
+                            <div class="edrm-tags">
+                                <span class="edrm-tag">Preservation</span>
+                                <span class="edrm-tag">Collection</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="phase-content">
+                    <div class="phase-details">
+                        <div class="detail-section">
+                            <h4>Normal Case Flow</h4>
+                            <p>The judge issues a Rule 26(f) meet-and-confer order. The legal team must plan its discovery approach. To do this, they need to secure the evidence and understand what they have.</p>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>EDRM Correlation</h4>
+                            <p><strong>Preservation:</strong> The most critical phase for avoiding sanctions. A <strong>legal hold notice</strong> is sent to the key players and IT, instructing them not to delete any potentially relevant data. The company's systems may also be configured to prevent automatic deletion.</p>
+                            
+                            <div class="highlight-box">
+                                <strong>⚠️ Critical Step:</strong> This is legally mandatory to prevent evidence spoliation. Failure here can result in severe sanctions.
+                            </div>
+                            
+                            <p style="margin-top: 15px;"><strong>Collection:</strong> The legal team works with IT or a forensic vendor to physically collect the data from the identified sources (e.g., imaging the former partner's laptop, exporting mailboxes, capturing Slack histories). This is done in a forensically sound manner to preserve metadata.</p>
+                        </div>
+
+                        <div class="key-takeaway">
+                            <h4>🎯 Key Takeaway</h4>
+                            <p>Physically securing the data in a forensically sound way while ensuring nothing is destroyed. The legal hold is your shield against spoliation sanctions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow-connector">↓</div>
+
+            <!-- Phase 3 -->
+            <div class="phase-card" data-phase="3">
+                <div class="phase-header">
+                    <div class="phase-number">
+                        <div class="phase-badge">3</div>
+                        <div class="phase-title-section">
+                            <h3>The Core Discovery Process</h3>
+                            <div class="edrm-tags">
+                                <span class="edrm-tag">Processing</span>
+                                <span class="edrm-tag">Analysis</span>
+                                <span class="edrm-tag">Review</span>
+                                <span class="edrm-tag">Production</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="phase-content">
+                    <div class="phase-details">
+                        <div class="detail-section">
+                            <h4>Normal Case Flow</h4>
+                            <p>This is the "discovery" phase in the legal sense. The parties exchange information, the legal team sifts through documents to find the "smoking gun," and they prepare their arguments based on the evidence.</p>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>EDRM Correlation</h4>
+                            <p><strong>Processing & Analysis:</strong> The collected data (terabytes of it) is ingested into an eDiscovery platform. The data is "processed" to make it searchable (extracting text, deduplication, indexing). Then, the team <strong>analyzes</strong> it using filters, keyword searches, and technology-assisted review (TAR) to find the most relevant documents and cull out the junk. This is where they start to see the facts of the case take shape.</p>
+                            
+                            <p style="margin-top: 15px;"><strong>Review:</strong> This is the largest cost center. Attorneys and paralegals review the prioritized documents for relevance, privilege, and key facts. They tag documents as "Hot," "Privileged," "Responsive," etc. This is the core of building the case strategy.</p>
+                            
+                            <div class="highlight-box">
+                                <strong>💰 Cost Center Alert:</strong> Review is typically the most expensive phase. Technology-assisted review (TAR) can dramatically reduce costs here.
+                            </div>
+                            
+                            <p style="margin-top: 15px;"><strong>Production:</strong> The relevant, non-privileged documents are packaged and sent to the opposing counsel, typically in a standardized format (e.g., with Bates numbers ABC_000001). This fulfills the party's discovery obligations.</p>
+                        </div>
+
+                        <div class="key-takeaway">
+                            <h4>🎯 Key Takeaway</h4>
+                            <p>The core of discovery: culling, searching, and determining relevance and privilege. This is where you find the smoking gun and build your case strategy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow-connector">↓</div>
+
+            <!-- Phase 4 -->
+            <div class="phase-card" data-phase="4">
+                <div class="phase-header">
+                    <div class="phase-number">
+                        <div class="phase-badge">4</div>
+                        <div class="phase-title-section">
+                            <h3>Presentation & Resolution</h3>
+                            <div class="edrm-tags">
+                                <span class="edrm-tag">Presentation</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="phase-content">
+                    <div class="phase-details">
+                        <div class="detail-section">
+                            <h4>Normal Case Flow</h4>
+                            <p>The case moves towards resolution—through summary judgment, settlement negotiations, or trial. The legal team uses the evidence they discovered to support motions, depose witnesses, and present their case to a judge or jury.</p>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>EDRM Correlation</h4>
+                            <p><strong>Presentation:</strong> The reviewed and produced data is now used as <strong>exhibits</strong>. The eDiscovery platform helps create timelines, link related documents, and display evidence in a clear, compelling way at depositions and in the courtroom. A key email, presented effectively, can win the case.</p>
+                            
+                            <ul>
+                                <li>Creating compelling visual timelines of events</li>
+                                <li>Linking related documents to show patterns</li>
+                                <li>Displaying emails with full metadata at depositions</li>
+                                <li>Building trial presentation boards with key exhibits</li>
+                            </ul>
+                        </div>
+
+                        <div class="key-takeaway">
+                            <h4>🎯 Key Takeaway</h4>
+                            <p>Leveraging the data to tell a compelling story to a judge or jury. Presentation quality can be the difference between winning and losing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow-connector">↓</div>
+
+            <!-- Phase 5 -->
+            <div class="phase-card" data-phase="5">
+                <div class="phase-header">
+                    <div class="phase-number">
+                        <div class="phase-badge">5</div>
+                        <div class="phase-title-section">
+                            <h3>Post-Case Closure</h3>
+                            <div class="edrm-tags">
+                                <span class="edrm-tag">Archival</span>
+                                <span class="edrm-tag">Destruction</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="phase-content">
+                    <div class="phase-details">
+                        <div class="detail-section">
+                            <h4>Normal Case Flow</h4>
+                            <p>The case is settled or a judgment is entered. The legal matter is closed.</p>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h4>EDRM Correlation</h4>
+                            <p>The legal hold is lifted. The team must decide what to do with the massive amount of data generated during the case. Important case files and trial exhibits are <strong>archived</strong> for future reference (e.g., an appeal). The remaining data is responsibly <strong>destroyed</strong> to reduce storage costs and comply with data privacy principles. This brings the process full circle, back to <strong>Information Governance</strong>.</p>
+                            
+                            <ul>
+                                <li>Lifting legal holds from custodians and systems</li>
+                                <li>Archiving critical trial exhibits and key documents</li>
+                                <li>Destroying non-essential discovery data</li>
+                                <li>Documenting the destruction for compliance</li>
+                                <li>Updating retention policies based on lessons learned</li>
+                            </ul>
+                        </div>
+
+                        <div class="key-takeaway">
+                            <h4>🎯 Key Takeaway</h4>
+                            <p>Completing the lifecycle by responsibly managing post-case data. This phase circles back to information governance and prepares you for the next case.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-section">
+            <h2>🎓 The Big Picture</h2>
+            <p style="text-align: center; font-size: 1.1em; margin-bottom: 20px;">The EDRM is not a separate technical process. <strong>It is the modern, digital embodiment of the traditional litigation workflow.</strong></p>
+            
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>⚖️ Legal Process</h3>
+                    <p>Every phase of litigation has a corresponding EDRM stage. Understanding this connection helps legal teams manage cases more effectively.</p>
+                </div>
+                <div class="summary-card">
+                    <h3>💻 Technology Integration</h3>
+                    <p>The EDRM provides a framework for integrating technology into legal workflows without losing sight of legal objectives.</p>
+                </div>
+                <div class="summary-card">
+                    <h3>💰 Cost Management</h3>
+                    <p>Knowing which EDRM stage you're in helps predict costs, allocate resources, and identify opportunities for efficiency.</p>
+                </div>
+                <div class="summary-card">
+                    <h3>🎯 Strategic Advantage</h3>
+                    <p>Teams that understand this correlation can build stronger cases, control costs, and manage electronic evidence efficiently.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="expandAll()">Expand All Phases</button>
+            <button class="btn btn-secondary" onclick="collapseAll()">Collapse All</button>
+            <div style="margin-top: 25px; padding-top: 25px; border-top: 2px solid #e9ecef;">
+                <p style="color: #495057; margin-bottom: 15px; font-size: 1.1em;">Ready to test your knowledge?</p>
+                <a href="edrm_exercise.html" class="btn btn-primary" style="text-decoration: none; display: inline-block;">📝 Take the Interactive Exercise</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle phase expansion
+        document.querySelectorAll('.phase-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Don't toggle if clicking on a link or button inside
+                if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') return;
+                
+                this.classList.toggle('active');
+            });
+        });
+
+        function expandAll() {
+            document.querySelectorAll('.phase-card').forEach(card => {
+                card.classList.add('active');
+            });
+        }
+
+        function collapseAll() {
+            document.querySelectorAll('.phase-card').forEach(card => {
+                card.classList.remove('active');
+            });
+        }
+
+        // Auto-expand first phase on load
+        window.addEventListener('load', () => {
+            document.querySelector('.phase-card[data-phase="1"]').classList.add('active');
+        });
+    </script>
+</body>
+</html>

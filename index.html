@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDRM Learning Hub - Electronic Discovery Reference Model</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .intro h2 {
+            color: #2a5298;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            color: #495057;
+            font-size: 1.1em;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .card-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: #2a5298;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #495057;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .card:hover .btn {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .badge-learn {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .badge-practice {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .features {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .features h3 {
+            color: #2a5298;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.4em;
+        }
+
+        .features ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .features li {
+            color: #495057;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        @media (max-width: 768px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .features ul {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-top: 3px solid #e9ecef;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 EDRM Learning Hub</h1>
+            <p>Master the Electronic Discovery Reference Model through interactive learning and hands-on practice</p>
+        </div>
+
+        <div class="content">
+            <div class="intro">
+                <h2>Welcome to Your EDRM Journey</h2>
+                <p>This comprehensive learning platform combines theory and practice to help you understand how electronic discovery workflows integrate with litigation. Start with the interactive workflow, then test your knowledge with real-world scenarios.</p>
+            </div>
+
+            <div class="cards">
+                <a href="edrm.html" class="card">
+                    <div class="card-icon">🔄</div>
+                    <span class="badge badge-learn">Start Here</span>
+                    <h3>EDRM Workflow</h3>
+                    <p>Explore the complete Electronic Discovery Reference Model with an interactive case study that walks you through each phase.</p>
+                    <div class="btn">Learn the Workflow →</div>
+                </a>
+
+                <a href="edrm_exercise.html" class="card">
+                    <div class="card-icon">🎓</div>
+                    <span class="badge badge-practice">Apply Knowledge</span>
+                    <h3>Interactive Exercise</h3>
+                    <p>Test your understanding with real-world scenarios, case studies, and critical thinking exercises.</p>
+                    <div class="btn">Take the Exercise →</div>
+                </a>
+            </div>
+
+            <div class="features">
+                <h3>What You'll Learn</h3>
+                <ul>
+                    <li>Information Governance fundamentals</li>
+                    <li>Legal hold and preservation requirements</li>
+                    <li>Collection and processing techniques</li>
+                    <li>Document review strategies</li>
+                    <li>Production and presentation methods</li>
+                    <li>Cost optimization and risk management</li>
+                    <li>Technology-Assisted Review (TAR)</li>
+                    <li>Real-world litigation scenarios</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Recommended Path:</strong> Start with the EDRM Workflow to understand the framework, then complete the Interactive Exercise to apply your knowledge.</p>
+        </div>
+    </div>
+</body>
+</html>

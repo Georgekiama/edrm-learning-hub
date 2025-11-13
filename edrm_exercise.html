@@ -1,0 +1,1070 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDRM Workflow Exercise - Interactive Worksheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 25px 30px;
+            margin: 30px 40px;
+            border-radius: 5px;
+        }
+
+        .instructions h2 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .instructions p {
+            color: #856404;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            margin-left: 25px;
+            color: #856404;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .exercise-section {
+            background: #f8f9fa;
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .exercise-section h2 {
+            color: #2a5298;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .scenario-box {
+            background: white;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .scenario-box h3 {
+            color: #2a5298;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .scenario-box p {
+            color: #495057;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .question-group {
+            margin: 25px 0;
+        }
+
+        .question {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .question-header {
+            color: #2a5298;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .answer-area {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .answer-area:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .multiple-choice {
+            margin: 15px 0;
+        }
+
+        .choice {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .choice:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+
+        .choice input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .choice label {
+            cursor: pointer;
+            flex: 1;
+            color: #495057;
+            line-height: 1.6;
+        }
+
+        .choice.selected {
+            background: #e7f0ff;
+            border-color: #667eea;
+        }
+
+        .matching-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .matching-column h4 {
+            color: #2a5298;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .matching-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .matching-item:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .matching-item.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .drag-drop-area {
+            min-height: 150px;
+            border: 3px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            background: #f8f9fa;
+        }
+
+        .drag-item {
+            background: white;
+            border: 2px solid #667eea;
+            padding: 12px 20px;
+            margin: 8px;
+            border-radius: 20px;
+            display: inline-block;
+            cursor: move;
+            transition: all 0.3s ease;
+        }
+
+        .drag-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .hint-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .hint-box.show {
+            display: block;
+        }
+
+        .hint-box p {
+            color: #0c5460;
+            margin: 0;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-hint {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-hint:hover {
+            background: #138496;
+        }
+
+        .answer-key {
+            background: #d4edda;
+            border: 3px solid #28a745;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .answer-key.show {
+            display: block;
+        }
+
+        .answer-key h3 {
+            color: #155724;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .answer-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .answer-item strong {
+            color: #155724;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .answer-item p {
+            color: #495057;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .controls {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-top: 3px solid #e9ecef;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        .badge-phase {
+            background: #667eea;
+            color: white;
+        }
+
+        .badge-difficulty {
+            background: #ffc107;
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .matching-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .case-timeline {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin-left: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+            position: absolute;
+            left: -8px;
+            top: 20px;
+        }
+
+        .timeline-item h4 {
+            color: #2a5298;
+            margin-bottom: 8px;
+        }
+
+        .timeline-item p {
+            color: #495057;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 EDRM Workflow Exercise</h1>
+            <p>Test Your Understanding: From Theory to Practice</p>
+            <div style="margin-top: 20px;">
+                <a href="edrm.html" style="display: inline-block; background: white; color: #2a5298; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255,255,255,0.3);">← Back to EDRM Workflow</a>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>📋 Instructions</h2>
+            <p><strong>Welcome to your EDRM-to-Litigation Workflow Exercise!</strong></p>
+            <p>This interactive worksheet will help you:</p>
+            <ul>
+                <li>Apply EDRM concepts to real-world scenarios</li>
+                <li>Identify which EDRM stages correspond to case events</li>
+                <li>Recognize critical decision points in the discovery process</li>
+                <li>Understand the cost and risk implications of each phase</li>
+            </ul>
+            <p><strong>How to use this exercise:</strong> Work through each section sequentially. Use the "Show Hint" buttons if you need guidance. Check your answers at the end using the "Show Answer Key" button.</p>
+        </div>
+
+        <div class="content">
+            <!-- Exercise 1: Scenario Mapping -->
+            <div class="exercise-section">
+                <h2><span class="section-number">1</span> Scenario Mapping</h2>
+                <span class="badge badge-difficulty">Difficulty: Beginner</span>
+                
+                <div class="scenario-box">
+                    <h3>📖 Case Scenario: TechStart vs. MegaCorp</h3>
+                    <p><strong>Background:</strong> TechStart, a small software company, is suing MegaCorp for patent infringement. Below are events that occurred during the case. Your task is to identify which EDRM stage each event represents.</p>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">
+                        <div class="question-header">Event A: TechStart's IT department receives a notice to preserve all emails, source code repositories, and Slack messages related to the patent in question.</div>
+                        <div class="multiple-choice">
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1a" id="q1a-1">
+                                <label for="q1a-1">Information Governance</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1a" id="q1a-2">
+                                <label for="q1a-2">Identification</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1a" id="q1a-3">
+                                <label for="q1a-3">Preservation (Legal Hold)</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1a" id="q1a-4">
+                                <label for="q1a-4">Collection</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-hint" onclick="toggleHint('hint1a')">Show Hint</button>
+                        <div class="hint-box" id="hint1a">
+                            <p><strong>💡 Hint:</strong> This is a legally required step that happens immediately when litigation is anticipated. It's about stopping deletion, not physically gathering data yet.</p>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-header">Event B: A forensic specialist creates a bit-by-bit image of the lead developer's laptop and exports all relevant email accounts to PST files.</div>
+                        <div class="multiple-choice">
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1b" id="q1b-1">
+                                <label for="q1b-1">Preservation</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1b" id="q1b-2">
+                                <label for="q1b-2">Collection</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1b" id="q1b-3">
+                                <label for="q1b-3">Processing</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1b" id="q1b-4">
+                                <label for="q1b-4">Review</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-hint" onclick="toggleHint('hint1b')">Show Hint</button>
+                        <div class="hint-box" id="hint1b">
+                            <p><strong>💡 Hint:</strong> This involves physically gathering and securing data in a forensically sound manner. The data is being moved from its original location.</p>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-header">Event C: The eDiscovery team runs de-duplication, extracts text from images using OCR, and creates a searchable database of 500,000 documents.</div>
+                        <div class="multiple-choice">
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1c" id="q1c-1">
+                                <label for="q1c-1">Collection</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1c" id="q1c-2">
+                                <label for="q1c-2">Processing & Analysis</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1c" id="q1c-3">
+                                <label for="q1c-3">Review</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1c" id="q1c-4">
+                                <label for="q1c-4">Production</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-hint" onclick="toggleHint('hint1c')">Show Hint</button>
+                        <div class="hint-box" id="hint1c">
+                            <p><strong>💡 Hint:</strong> This stage makes raw data usable. It involves technical manipulation to create a searchable, organized dataset.</p>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-header">Event D: Three contract attorneys spend 200 hours reviewing documents, tagging them as "Responsive," "Privileged," or "Not Relevant."</div>
+                        <div class="multiple-choice">
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1d" id="q1d-1">
+                                <label for="q1d-1">Analysis</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1d" id="q1d-2">
+                                <label for="q1d-2">Review</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1d" id="q1d-3">
+                                <label for="q1d-3">Production</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1d" id="q1d-4">
+                                <label for="q1d-4">Presentation</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-hint" onclick="toggleHint('hint1d')">Show Hint</button>
+                        <div class="hint-box" id="hint1d">
+                            <p><strong>💡 Hint:</strong> This is the most expensive phase where human eyes look at documents to make legal determinations. It's the largest cost center.</p>
+                        </div>
+                    </div>
+
+                    <div class="question">
+                        <div class="question-header">Event E: TechStart's counsel exports 15,000 responsive documents with Bates numbers and sends them to MegaCorp's attorneys via secure file transfer.</div>
+                        <div class="multiple-choice">
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1e" id="q1e-1">
+                                <label for="q1e-1">Review</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1e" id="q1e-2">
+                                <label for="q1e-2">Production</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1e" id="q1e-3">
+                                <label for="q1e-3">Presentation</label>
+                            </div>
+                            <div class="choice" onclick="selectChoice(this)">
+                                <input type="radio" name="q1e" id="q1e-4">
+                                <label for="q1e-4">Archival</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-hint" onclick="toggleHint('hint1e')">Show Hint</button>
+                        <div class="hint-box" id="hint1e">
+                            <p><strong>💡 Hint:</strong> This fulfills the formal discovery obligation by sharing documents with the opposing party. Documents are packaged and delivered.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise 2: Critical Thinking -->
+            <div class="exercise-section">
+                <h2><span class="section-number">2</span> Critical Thinking: Risk Analysis</h2>
+                <span class="badge badge-difficulty">Difficulty: Intermediate</span>
+                
+                <div class="scenario-box">
+                    <h3>⚠️ Problem Scenario</h3>
+                    <p>You are a litigation support consultant advising a small medical practice being sued for malpractice. During your initial meeting, the office manager casually mentions: "Oh, we already cleaned out Dr. Smith's old emails last week to free up server space. We didn't think we'd need those."</p>
+                    <p>The alleged malpractice incident occurred 18 months ago. The lawsuit was filed 3 weeks ago.</p>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">Question 1: What EDRM stage should have been triggered when the lawsuit was filed, and what went wrong?</div>
+                    <textarea class="answer-area" placeholder="Type your answer here..."></textarea>
+                    <button class="btn btn-hint" onclick="toggleHint('hint2a')">Show Hint</button>
+                    <div class="hint-box" id="hint2a">
+                        <p><strong>💡 Hint:</strong> Think about the legally required step that must happen immediately upon anticipation of litigation. What's the consequence of failing to do this?</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">Question 2: What are the potential consequences for the medical practice? Consider both legal sanctions and case strategy impacts.</div>
+                    <textarea class="answer-area" placeholder="Type your answer here..."></textarea>
+                    <button class="btn btn-hint" onclick="toggleHint('hint2b')">Show Hint</button>
+                    <div class="hint-box" id="hint2b">
+                        <p><strong>💡 Hint:</strong> Research "spoliation sanctions." Courts take destruction of evidence very seriously. Think about both penalties and what assumptions a jury might make.</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">Question 3: What immediate steps should you recommend to the medical practice RIGHT NOW?</div>
+                    <textarea class="answer-area" placeholder="Type your answer here..."></textarea>
+                    <button class="btn btn-hint" onclick="toggleHint('hint2c')">Show Hint</button>
+                    <div class="hint-box" id="hint2c">
+                        <p><strong>💡 Hint:</strong> Think damage control. What can still be preserved? Who needs to be notified? What documentation should be created about what happened?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise 3: Timeline Sequencing -->
+            <div class="exercise-section">
+                <h2><span class="section-number">3</span> Timeline Sequencing</h2>
+                <span class="badge badge-difficulty">Difficulty: Beginner</span>
+                
+                <p style="margin-bottom: 20px;"><strong>Instructions:</strong> Below are events from a case in scrambled order. In the text boxes, number them 1-8 to show the correct EDRM workflow sequence.</p>
+
+                <div class="question">
+                    <div class="question-header">
+                        <input type="number" min="1" max="8" style="width: 60px; padding: 5px; margin-right: 10px;" placeholder="#"> 
+                        The company's email retention policy automatically deletes emails after 90 days.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <input type="number" min="1" max="8" style="width: 60px; padding: 5px; margin-right: 10px;" placeholder="#"> 
+                        Legal team displays key emails on a timeline at trial to show the defendant's knowledge.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <input type="number" min="1" max="8" style="width: 60px; padding: 5px; margin-right: 10px;" placeholder="#"> 
+                        IT sends legal hold notice instructing employees to preserve all relevant data.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <input type="number" min="1" max="8" style="width: 60px; padding: 5px; margin-right: 10px;" placeholder="#"> 
+                        Attorneys review 50,000 documents and mark 12,000 as responsive.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <input type="number" min="1" max="8" style="width: 60px; padding: 5px; margin-right: 10px;" placeholder="#"> 
+                        Forensic team exports mailboxes from Exchange server.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <input type="number" min="1" max="8" style="width: 60px; padding: 5px; margin-right: 10px;" placeholder="#"> 
+                        Case team identifies 15 key custodians whose data must be preserved.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <input type="number" min="1" max="8" style="width: 60px; padding: 5px; margin-right: 10px;" placeholder="#"> 
+                        Data is loaded into Relativity and de-duplication removes 40% of collected files.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <input type="number" min="1" max="8" style="width: 60px; padding: 5px; margin-right: 10px;" placeholder="#"> 
+                        12,000 responsive documents are produced to opposing counsel with Bates stamps.
+                    </div>
+                </div>
+
+                <button class="btn btn-hint" onclick="toggleHint('hint3')">Show Hint</button>
+                <div class="hint-box" id="hint3">
+                    <p><strong>💡 Hint:</strong> Think about the natural flow: Foundation → Legal Trigger → Secure → Gather → Process → Review → Share → Present</p>
+                </div>
+            </div>
+
+            <!-- Exercise 4: Cost-Benefit Analysis -->
+            <div class="exercise-section">
+                <h2><span class="section-number">4</span> Cost-Benefit Analysis</h2>
+                <span class="badge badge-difficulty">Difficulty: Advanced</span>
+                
+                <div class="scenario-box">
+                    <h3>💰 Business Decision Scenario</h3>
+                    <p>A client has collected 2 million documents for review. Traditional attorney review costs $75/hour, and each attorney can review about 50 documents per hour. The client has two options:</p>
+                    <ul style="margin-left: 25px; margin-top: 15px;">
+                        <li><strong>Option A:</strong> Have attorneys review all 2 million documents traditionally</li>
+                        <li><strong>Option B:</strong> Use Technology-Assisted Review (TAR) for $50,000 upfront, which will cull the dataset to 400,000 documents needing attorney review</li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">Question 1: Calculate the cost of Option A (traditional review of all documents).</div>
+                    <textarea class="answer-area" placeholder="Show your math and explain your answer..."></textarea>
+                    <button class="btn btn-hint" onclick="toggleHint('hint4a')">Show Hint</button>
+                    <div class="hint-box" id="hint4a">
+                        <p><strong>💡 Hint:</strong> Cost per document = (hourly rate) / (documents per hour). Then multiply by total documents.</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">Question 2: Calculate the total cost of Option B (TAR + reduced attorney review).</div>
+                    <textarea class="answer-area" placeholder="Show your math and explain your answer..."></textarea>
+                    <button class="btn btn-hint" onclick="toggleHint('hint4b')">Show Hint</button>
+                    <div class="hint-box" id="hint4b">
+                        <p><strong>💡 Hint:</strong> Total cost = TAR upfront cost + (cost per document × remaining documents after culling)</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">Question 3: Which option would you recommend and why? Consider factors beyond just cost.</div>
+                    <textarea class="answer-area" placeholder="Explain your recommendation, considering cost, time, accuracy, and risk..."></textarea>
+                    <button class="btn btn-hint" onclick="toggleHint('hint4c')">Show Hint</button>
+                    <div class="hint-box" id="hint4c">
+                        <p><strong>💡 Hint:</strong> Think about: time to completion, attorney fatigue and accuracy, risk of missing key documents, and proportionality under FRCP Rule 26.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise 5: Real-World Application -->
+            <div class="exercise-section">
+                <h2><span class="section-number">5</span> Real-World Application</h2>
+                <span class="badge badge-difficulty">Difficulty: Advanced</span>
+                
+                <div class="scenario-box">
+                    <h3>🏢 Your Company Scenario</h3>
+                    <p>Apply what you've learned to your own organization. This exercise helps you identify gaps and opportunities in your current eDiscovery practices.</p>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">Question 1: Information Governance - Describe your organization's current data retention policies. Are they adequate to support litigation? What gaps exist?</div>
+                    <textarea class="answer-area" placeholder="Be specific about email retention, file storage, chat platforms, etc..."></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">Question 2: Legal Hold Process - Walk through what would happen if your organization was sued tomorrow. Who would issue the legal hold? How would it be enforced? What systems need to be locked down?</div>
+                    <textarea class="answer-area" placeholder="Map out your organization's process (or create one if it doesn't exist)..."></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">Question 3: Technology Assessment - What eDiscovery tools and platforms does your organization currently use? Which EDRM stages are well-supported, and which need improvement?</div>
+                    <textarea class="answer-area" placeholder="Be honest about strengths and weaknesses..."></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">Question 4: Cost Analysis - Estimate what it would cost your organization to respond to a typical discovery request. Where are your biggest cost drivers?</div>
+                    <textarea class="answer-area" placeholder="Consider attorney time, technology costs, vendor fees, etc..."></textarea>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">Question 5: Action Plan - Based on this exercise, what are the top 3 improvements you would recommend for your organization's eDiscovery readiness?</div>
+                    <textarea class="answer-area" placeholder="Prioritize based on risk, cost, and feasibility..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Answer Key Section -->
+        <div class="answer-key" id="answerKey">
+            <h3>✅ Answer Key & Explanations</h3>
+            
+            <h4 style="color: #2a5298; margin-top: 30px; margin-bottom: 15px;">Exercise 1: Scenario Mapping</h4>
+            
+            <div class="answer-item">
+                <strong>Event A - Correct Answer: Preservation (Legal Hold)</strong>
+                <p>This is the classic legal hold notice. It must be issued immediately when litigation is anticipated or filed. This is the most critical step to avoid spoliation sanctions. The hold prevents automatic deletion and instructs people not to destroy potentially relevant data.</p>
+            </div>
+
+            <div class="answer-item">
+                <strong>Event B - Correct Answer: Collection</strong>
+                <p>This is the physical gathering of data in a forensically sound manner. Creating bit-by-bit images and exporting mailboxes preserves metadata and creates a defensible copy of the data. This happens after preservation but before processing.</p>
+            </div>
+
+            <div class="answer-item">
+                <strong>Event C - Correct Answer: Processing & Analysis</strong>
+                <p>De-duplication, OCR, and indexing are classic processing activities. These technical steps transform raw collected data into a searchable, organized dataset. This makes the data usable for review and reduces volume by eliminating duplicates.</p>
+            </div>
+
+            <div class="answer-item">
+                <strong>Event D - Correct Answer: Review</strong>
+                <p>This is the heart of the discovery process and typically the largest cost center. Human reviewers make legal determinations about relevance, privilege, and responsiveness. Contract attorneys often handle first-pass review, with senior attorneys reviewing flagged documents.</p>
+            </div>
+
+            <div class="answer-item">
+                <strong>Event E - Correct Answer: Production</strong>
+                <p>This fulfills the formal discovery obligation. Documents are packaged with Bates numbers (for tracking), organized per the agreed-upon format, and delivered to opposing counsel. This completes the discovery exchange requirements.</p>
+            </div>
+
+            <h4 style="color: #2a5298; margin-top: 30px; margin-bottom: 15px;">Exercise 2: Critical Thinking</h4>
+            
+            <div class="answer-item">
+                <strong>Question 1 - What went wrong?</strong>
+                <p><strong>EDRM Stage:</strong> Preservation should have been triggered immediately when the lawsuit was filed (3 weeks ago).</p>
+                <p><strong>What went wrong:</strong> No legal hold was issued. The office manager didn't understand the duty to preserve. The deletion of Dr. Smith's emails is likely spoliation—destruction of evidence after litigation began.</p>
+                <p><strong>Root cause:</strong> Lack of information governance and litigation readiness procedures. No one on staff understood the legal obligation to preserve data once a lawsuit is filed.</p>
+            </div>
+
+            <div class="answer-item">
+                <strong>Question 2 - Potential consequences</strong>
+                <p><strong>Legal sanctions:</strong> The court may impose monetary sanctions, adverse inference instructions (telling jury to assume deleted emails were harmful), or even default judgment.</p>
+                <p><strong>Case strategy impacts:</strong> Lost opportunity to find exculpatory evidence, jury will likely assume deleted emails contained damaging information, severely weakened defense position.</p>
+                <p><strong>Financial impact:</strong> Legal fees fighting spoliation motion, potential sanctions, increased settlement pressure, possible malpractice claim against medical practice's attorneys.</p>
+            </div>
+
+            <div class="answer-item">
+                <strong>Question 3 - Immediate steps</strong>
+                <p><strong>1. Issue legal hold NOW:</strong> Immediately send legal hold notice to all staff, IT, and relevant third parties. Stop all data deletion.</p>
+                <p><strong>2. Preserve remaining data:</strong> Image all remaining systems, backup servers, employee devices. Check if backup tapes still exist with deleted emails.</p>
+                <p><strong>3. Document the situation:</strong> Create detailed memo of what happened, when, who knew what, and what's been preserved. This will be needed for court.</p>
+                <p><strong>4. Notify opposing counsel and court:</strong> Proactively disclose the deletion. Courts are more lenient if you self-report rather than hide it.</p>
+                <p><strong>5. Engage forensic expert:</strong> Hire specialist to attempt data recovery and document chain of custody for remaining evidence.</p>
+            </div>
+
+            <h4 style="color: #2a5298; margin-top: 30px; margin-bottom: 15px;">Exercise 3: Timeline Sequencing</h4>
+            
+            <div class="answer-item">
+                <strong>Correct Order:</strong>
+                <p><strong>1.</strong> The company's email retention policy automatically deletes emails after 90 days. (Information Governance - the foundation)</p>
+                <p><strong>2.</strong> Case team identifies 15 key custodians whose data must be preserved. (Identification)</p>
+                <p><strong>3.</strong> IT sends legal hold notice instructing employees to preserve all relevant data. (Preservation)</p>
+                <p><strong>4.</strong> Forensic team exports mailboxes from Exchange server. (Collection)</p>
+                <p><strong>5.</strong> Data is loaded into Relativity and de-duplication removes 40% of collected files. (Processing)</p>
+                <p><strong>6.</strong> Attorneys review 50,000 documents and mark 12,000 as responsive. (Review)</p>
+                <p><strong>7.</strong> 12,000 responsive documents are produced to opposing counsel with Bates stamps. (Production)</p>
+                <p><strong>8.</strong> Legal team displays key emails on a timeline at trial to show the defendant's knowledge. (Presentation)</p>
+            </div>
+
+            <h4 style="color: #2a5298; margin-top: 30px; margin-bottom: 15px;">Exercise 4: Cost-Benefit Analysis</h4>
+            
+            <div class="answer-item">
+                <strong>Question 1 - Option A Cost</strong>
+                <p><strong>Calculation:</strong></p>
+                <p>• Cost per document = $75/hour ÷ 50 documents/hour = $1.50 per document</p>
+                <p>• Total cost = $1.50 × 2,000,000 documents = <strong>$3,000,000</strong></p>
+                <p>• Time required = 2,000,000 ÷ 50 = 40,000 attorney hours (approximately 20 full-time attorneys for one year)</p>
+            </div>
+
+            <div class="answer-item">
+                <strong>Question 2 - Option B Cost</strong>
+                <p><strong>Calculation:</strong></p>
+                <p>• TAR upfront cost = $50,000</p>
+                <p>• Remaining attorney review = $1.50 × 400,000 documents = $600,000</p>
+                <p>• Total cost = $50,000 + $600,000 = <strong>$650,000</strong></p>
+                <p>• <strong>Savings = $2,350,000 (78% cost reduction!)</strong></p>
+                <p>• Time required = 400,000 ÷ 50 = 8,000 attorney hours (4 attorneys for one year)</p>
+            </div>
+
+            <div class="answer-item">
+                <strong>Question 3 - Recommendation</strong>
+                <p><strong>Recommended: Option B (TAR)</strong></p>
+                <p><strong>Cost:</strong> Saves $2.35M (78% reduction)</p>
+                <p><strong>Time:</strong> Completes 5× faster, critical for discovery deadlines</p>
+                <p><strong>Accuracy:</strong> Studies show TAR is often MORE accurate than tired human reviewers. Reduces human error from fatigue.</p>
+                <p><strong>Proportionality:</strong> FRCP Rule 26 requires proportionate discovery. Spending $3M on review may not be proportional to case value.</p>
+                <p><strong>Defensibility:</strong> TAR is widely accepted by courts when properly implemented. Many judges prefer it.</p>
+                <p><strong>Risk mitigation:</strong> Faster review means less chance of missing deadlines. More consistent decision-making.</p>
+                <p><strong>Only consider Option A if:</strong> Case value exceeds $10M, extremely complex privilege issues require senior attorney review, or opposing party specifically challenges TAR (rare).</p>
+            </div>
+
+            <h4 style="color: #2a5298; margin-top: 30px; margin-bottom: 15px;">Exercise 5: Real-World Application</h4>
+            <p style="color: #495057; line-height: 1.6; margin: 15px 0;">This exercise is self-assessment. Review your answers with your team and create an action plan. Focus on:</p>
+            <ul style="margin-left: 25px; color: #495057;">
+                <li>Creating or updating legal hold procedures</li>
+                <li>Documenting information governance policies</li>
+                <li>Training staff on preservation obligations</li>
+                <li>Evaluating technology investments based on EDRM gaps</li>
+                <li>Building relationships with eDiscovery vendors before you need them</li>
+            </ul>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="toggleAnswerKey()">Show/Hide Answer Key</button>
+            <button class="btn btn-secondary" onclick="window.print()">Print Exercise</button>
+            <button class="btn btn-secondary" onclick="resetExercise()">Reset All Answers</button>
+        </div>
+    </div>
+
+    <script>
+        function selectChoice(element) {
+            // Remove selected class from siblings
+            const parent = element.parentElement;
+            const siblings = parent.querySelectorAll('.choice');
+            siblings.forEach(sib => sib.classList.remove('selected'));
+            
+            // Add selected class to clicked element
+            element.classList.add('selected');
+            
+            // Check the radio button
+            const radio = element.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+        }
+
+        function toggleHint(hintId) {
+            const hint = document.getElementById(hintId);
+            hint.classList.toggle('show');
+        }
+
+        function toggleAnswerKey() {
+            const answerKey = document.getElementById('answerKey');
+            answerKey.classList.toggle('show');
+            
+            if (answerKey.classList.contains('show')) {
+                answerKey.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function resetExercise() {
+            if (confirm('Are you sure you want to reset all answers? This cannot be undone.')) {
+                // Reset all textareas
+                document.querySelectorAll('.answer-area').forEach(textarea => {
+                    textarea.value = '';
+                });
+                
+                // Reset all radio buttons
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                });
+                
+                // Reset all selected choices
+                document.querySelectorAll('.choice.selected').forEach(choice => {
+                    choice.classList.remove('selected');
+                });
+                
+                // Reset all number inputs
+                document.querySelectorAll('input[type="number"]').forEach(input => {
+                    input.value = '';
+                });
+                
+                // Hide all hints
+                document.querySelectorAll('.hint-box').forEach(hint => {
+                    hint.classList.remove('show');
+                });
+                
+                // Hide answer key
+                document.getElementById('answerKey').classList.remove('show');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Auto-save to localStorage
+        function autoSave() {
+            const answers = {};
+            
+            // Save textareas
+            document.querySelectorAll('.answer-area').forEach((textarea, index) => {
+                answers[`textarea_${index}`] = textarea.value;
+            });
+            
+            // Save radio selections
+            document.querySelectorAll('input[type="radio"]:checked').forEach(radio => {
+                answers[radio.name] = radio.id;
+            });
+            
+            // Save number inputs
+            document.querySelectorAll('input[type="number"]').forEach((input, index) => {
+                answers[`number_${index}`] = input.value;
+            });
+            
+            localStorage.setItem('edrm_exercise_answers', JSON.stringify(answers));
+        }
+
+        // Load saved answers
+        function loadSavedAnswers() {
+            const saved = localStorage.getItem('edrm_exercise_answers');
+            if (!saved) return;
+            
+            const answers = JSON.parse(saved);
+            
+            // Load textareas
+            document.querySelectorAll('.answer-area').forEach((textarea, index) => {
+                if (answers[`textarea_${index}`]) {
+                    textarea.value = answers[`textarea_${index}`];
+                }
+            });
+            
+            // Load radio selections
+            Object.keys(answers).forEach(key => {
+                if (key.startsWith('q')) {
+                    const radio = document.getElementById(answers[key]);
+                    if (radio) {
+                        radio.checked = true;
+                        radio.closest('.choice').classList.add('selected');
+                    }
+                }
+            });
+            
+            // Load number inputs
+            document.querySelectorAll('input[type="number"]').forEach((input, index) => {
+                if (answers[`number_${index}`]) {
+                    input.value = answers[`number_${index}`];
+                }
+            });
+        }
+
+        // Auto-save every 30 seconds
+        setInterval(autoSave, 30000);
+
+        // Save on page unload
+        window.addEventListener('beforeunload', autoSave);
+
+        // Load saved answers on page load
+        window.addEventListener('load', loadSavedAnswers);
+    </script>
+</body>
+</html>
